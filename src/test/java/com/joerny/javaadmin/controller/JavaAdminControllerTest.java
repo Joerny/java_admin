@@ -1,10 +1,10 @@
 package com.joerny.javaadmin.controller;
 
 import com.joerny.JavaAdminApplication;
-import com.joerny.example.entity.BasicEntity;
-import com.joerny.example.entity.BasicEntityRepository;
-import com.joerny.example.entity.ChildEntity;
-import com.joerny.example.entity.ChildEntityRepository;
+import com.joerny.javaadmin.example.entity.BasicEntity;
+import com.joerny.javaadmin.example.entity.BasicEntityRepository;
+import com.joerny.javaadmin.example.entity.ChildEntity;
+import com.joerny.javaadmin.example.entity.ChildEntityRepository;
 
 import java.util.Collection;
 import java.util.LinkedList;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.joerny.example.entity.SimpleEnum;
+import com.joerny.javaadmin.example.entity.SimpleEnum;
 import org.apache.commons.lang3.ArrayUtils;
 import org.hamcrest.Matchers;
 import org.junit.Assert;

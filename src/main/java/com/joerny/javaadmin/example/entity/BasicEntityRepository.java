@@ -1,4 +1,4 @@
-package com.joerny.example.entity;
+package com.joerny.javaadmin.example.entity;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
