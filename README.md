@@ -33,6 +33,9 @@ It runs under ``localhost:8080``. You can see the overview of the enities by cal
 
 ## Release History
 
+* 0.5
+    * Added support for non-nullable fields and columns
+    * Updated dependencies and Java baseline to 11
 * 0.4
     * Added support for Float
     * Added PiTest and more testing
