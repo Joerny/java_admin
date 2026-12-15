@@ -1,13 +1,15 @@
-package com.joerny.example.entity;
+package com.joerny.javaadmin.example.entity;
 
 import java.util.Date;
 import java.util.List;
+import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToOne;
+import javax.validation.constraints.NotNull;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
@@ -18,6 +20,12 @@ public class BasicEntity {
     private Long id;
 
     private String simpleText;
+
+    @Column(nullable = false)
+    private String notNullableColumn;
+
+    @NotNull
+    private String notNullField;
 
     private Date simpleDate;
 
@@ -91,5 +99,21 @@ public class BasicEntity {
 
     public void setSimpleFloat(Float simpleFloat) {
         this.simpleFloat = simpleFloat;
+    }
+
+    public String getNotNullableColumn() {
+        return notNullableColumn;
+    }
+
+    public void setNotNullableColumn(String notNullableColumn) {
+        this.notNullableColumn = notNullableColumn;
+    }
+
+    public String getNotNullField() {
+        return notNullField;
+    }
+
+    public void setNotNullField(String notNullField) {
+        this.notNullField = notNullField;
     }
 }

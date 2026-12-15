@@ -1,10 +1,10 @@
 package com.joerny.javaadmin.controller;
 
 import com.joerny.JavaAdminApplication;
-import com.joerny.example.entity.BasicEntity;
-import com.joerny.example.entity.BasicEntityRepository;
-import com.joerny.example.entity.ChildEntity;
-import com.joerny.example.entity.ChildEntityRepository;
+import com.joerny.javaadmin.example.entity.BasicEntity;
+import com.joerny.javaadmin.example.entity.BasicEntityRepository;
+import com.joerny.javaadmin.example.entity.ChildEntity;
+import com.joerny.javaadmin.example.entity.ChildEntityRepository;
 
 import java.util.Collection;
 import java.util.LinkedList;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.joerny.example.entity.SimpleEnum;
+import com.joerny.javaadmin.example.entity.SimpleEnum;
 import org.apache.commons.lang3.ArrayUtils;
 import org.hamcrest.Matchers;
 import org.junit.Assert;
@@ -89,6 +89,8 @@ public class JavaAdminControllerTest {
 
         final BasicEntity basicEntity = new BasicEntity();
         basicEntity.setSimpleText("listTest");
+        basicEntity.setNotNullableColumn("NotNullListTest");
+        basicEntity.setNotNullField("NotNullFieldListTest");
         basicEntity.setSimpleFloat(2.3f);
         basicEntity.setSimpleEnum(enumList);
         basicEntity.setChild(child);
@@ -107,7 +109,7 @@ public class JavaAdminControllerTest {
         Assert.assertEquals(basicEntityRepository.count(), entities.size());
 
         final Map<String, List<String>> testEntity = entities.get(testId.toString());
-        Assert.assertEquals(7, testEntity.size());
+        Assert.assertEquals(9, testEntity.size());
 
         Assert.assertEquals("listTest", testEntity.get("simpleText").get(0));
         Assert.assertEquals("[TRES, DUO]", ArrayUtils.toString(testEntity.get("simpleEnum")));
@@ -128,6 +130,8 @@ public class JavaAdminControllerTest {
 
         final MockHttpServletRequestBuilder request = MockMvcRequestBuilders.post(CREATE_URI + BasicEntity.class.getSimpleName());
         request.contentType(MediaType.APPLICATION_FORM_URLENCODED);
+        request.param(BasicEntity.class.getSimpleName() + ".notNullableColumn", "NotNull");
+        request.param(BasicEntity.class.getSimpleName() + ".notNullField", "NotNullField");
         request.param(BasicEntity.class.getSimpleName() + ".simpleText", uuid);
         request.param(BasicEntity.class.getSimpleName() + ".simpleDouble", "3.5");
         request.param(BasicEntity.class.getSimpleName() + ".simpleFloat", "2.7");

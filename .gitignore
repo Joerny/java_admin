@@ -1,5 +1,8 @@
 .idea/
+docs/
 .gitignore
 java_admin.iml
 target/
 /java-admin.iml
+.github/copilot-instructions.md
+.vscode/settings.json

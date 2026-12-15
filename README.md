@@ -13,7 +13,7 @@ mvn install
 
 ## Architecture
 
-The application consists mainly of the ``JavaAdminController``, a corresponding command object (both in ``com.joerny.javaadmin.controller``) and the JSP pages. Additionally, you find in ``com.joerny.javaadmin.example`` some sample entities.
+The application consists mainly of the ``JavaAdminController``, a corresponding command object (both in ``com.joerny.javaadmin.controller``) and the JSP pages. Additionally, you find in ``com.joerny.javaadmin.example.entity`` some sample entities.
 
 ## Development setup
 
